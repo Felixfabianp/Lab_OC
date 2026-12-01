@@ -1,0 +1,184 @@
+SWITCH, Input
+	Store SELECTOR
+
+CASE1, LoadImmi 1
+	Subt SELECTOR
+	SkipCond 400
+	Jump CASE2
+	JnS minusculas
+	Jump SWITCH
+
+CASE2, LoadImmi 2
+	Subt SELECTOR
+	SkipCond 400
+	Jump CASE3
+	JnS MAYUSCULAS
+	Jump SWITCH
+
+CASE3, LoadImmi 3
+	Subt SELECTOR
+	SkipCond 400
+	Jump CASE4
+	JnS Mostrar
+		Jump SWITCH
+
+CASE4, LoadImmi 4
+	Subt SELECTOR
+	SkipCond 400
+	Jump SWITCH
+	Halt
+
+
+minusculas, HEX 0
+	Load INICIO_CADENA
+	Store PTR
+
+Ciclominus, LoadI PTR
+	SkipCond 400
+	Jump Continuarmin
+	Jump FinMinus
+
+Continuarmin, Store CARACTER
+	JnS ESMAYUS
+	SkipCond 400
+	Jump ConvertirMinus
+	Jump AvanzarMinus
+
+ConvertirMinus, Load CARACTER
+	Add Treintaydos
+	StoreI PTR
+
+AvanzarMinus, Load PTR
+	Add UNO
+	Store PTR
+	Jump Ciclominus
+
+FinMinus, JumpI minusculas
+
+
+MAYUSCULAS, HEX 0
+	Load INICIO_CADENA
+	Store PTR
+
+CicloMayus, LoadI PTR
+	SkipCond 400
+	Jump ContinuarMayus
+	Jump FinMayus
+
+ContinuarMayus, Store CARACTER
+	JnS ESMINUS
+	SkipCond 400
+	Jump ConvertirMAyus
+	Jump AvanzarMayus
+
+ConvertirMAyus, Load CARACTER
+	Subt Treintaydos
+	StoreI PTR
+
+AvanzarMayus, Load PTR
+	Add UNO
+	Store PTR
+	Jump CicloMayus
+
+FinMayus, JumpI MAYUSCULAS
+
+
+Mostrar, HEX 0
+	Load INICIO_CADENA
+	Store PTR
+
+CicloMostrar, LoadI PTR
+	SkipCond 400
+	Jump Print
+	Jump FinMostrar
+
+Print, Output
+	Load PTR
+	Add UNO
+	Store PTR
+	Jump CicloMostrar
+
+FinMostrar, JumpI Mostrar
+
+
+ESMINUS, HEX 0
+	Load CARACTER
+	Subt ANTES_a
+	SkipCond 800
+	Jump FUERARANGO_MINUS
+
+	Load DESPUES_z
+	Subt CARACTER
+	SkipCond 800
+	Jump FUERARANGO_MINUS
+
+	LoadImmi 1
+	JumpI ESMINUS
+
+FUERARANGO_MINUS, LoadImmi 0
+	JumpI ESMINUS
+
+
+ESMAYUS, HEX 0
+	Load CARACTER
+	Subt ANTES_A
+	SkipCond 800
+	Jump FUERARANGO_MAYUS
+
+	Load DESPUES_Z
+	Subt CARACTER
+	SkipCond 800
+	Jump FUERARANGO_MAYUS
+
+	LoadImmi 1
+	JumpI ESMAYUS
+
+FUERARANGO_MAYUS, LoadImmi 0
+	JumpI ESMAYUS
+
+
+SELECTOR, HEX 0
+CARACTER, HEX 0
+PTR, HEX 0
+
+UNO, DEC 1
+Treintaydos, DEC 32
+
+ANTES_a, DEC 96
+DESPUES_z, DEC 123
+
+ANTES_A, DEC 64
+DESPUES_Z, DEC 91
+
+INICIO_CADENA, ADR CADENA
+
+CADENA, DEC 79
+DEC 114
+DEC 71
+DEC 97
+DEC 110
+DEC 105
+DEC 90
+DEC 97
+DEC 99
+DEC 105
+DEC 79
+DEC 110
+DEC 32
+DEC 100
+DEC 101
+DEC 32
+DEC 67
+DEC 111
+DEC 109
+DEC 112
+DEC 117
+DEC 116
+DEC 97
+DEC 100
+DEC 111
+DEC 114
+DEC 97
+DEC 115
+DEC 10
+DEC 00
