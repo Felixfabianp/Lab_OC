@@ -1,0 +1,128 @@
+//scanf
+Switch, Input 
+	Store selector
+
+case1, LoadImmi 1
+	Subt selector
+	SkipCond 400
+	Jump case2
+
+	JnS capturar
+	Jump Switch
+
+case2, LoadImmi 2
+	Subt selector
+	SkipCond 400
+	Jump case3
+
+	JnS multiplicar
+	Load R
+	Output
+	Jump Switch
+
+case3, LoadImmi 3
+	Subt selector
+	SkipCond 400
+	Jump case4
+	
+	JnS dividir
+	Load C
+	Output
+	Load R
+	Output
+	Jump Switch
+
+case4, LoadImmi 4
+	Subt selector
+	SkipCond 400
+	Jump Switch
+
+	Halt
+
+//scanf
+capturar, HEX 0
+	Input
+	Store A
+	Input	
+	Store B
+	JumpI capturar
+
+multiplicar, HEX 0
+	Load A
+	Subt B
+	SkipCond 000
+	Jump Maigual
+	Jump menor
+
+//if a<b
+menor, Load B 
+	Store sumando
+	Load A 
+	Store contador
+	Jump Lmultiplicar
+
+//else 
+Maigual, Load A
+	Store sumando
+	Load B 
+	Store contador
+	Jump Lmultiplicar
+
+//R = 0
+Lmultiplicar, LoadImmi 0
+	Store R
+	Load contador
+	SkipCond 400
+	Jump for
+	JumpI multiplicar
+	
+for, Load R
+	Add sumando
+	Store R
+	
+	Load contador
+	Subt uno
+	Store contador
+
+	SkipCond 800
+	JumpI multiplicar
+	Jump for
+	
+dividir, HEX 0
+	LoadImmi 0
+	Store C
+	Store R
+
+	Load B
+	SkipCond 400
+	Jump Ldividir
+	JumpI dividir
+
+Ldividir, Load A
+	Store R
+		   
+for2, Load R
+	Subt B
+	SkipCond 000
+	Jump sdividir
+	JumpI dividir
+
+sdividir, Store R
+	Load C
+	Add uno
+	Store C
+	Jump for2
+
+A,         DEC 0
+B,         DEC 0
+
+R,         DEC 0
+C,         DEC 0
+
+selector,  DEC 0
+
+contador,  DEC 0
+sumando,   DEC 0
+
+uno,       DEC 1
+//inptus ecuencia de entradas:  1, 2, 3, 2 [SALIDA 2*3: 6 ] 1, 9,3, 3 [SALIDA 9/3: C:3 R:0]
