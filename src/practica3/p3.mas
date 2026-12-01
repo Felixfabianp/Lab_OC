@@ -1,0 +1,150 @@
+SWITCH,Input
+        Store SELECTOR
+
+CASE1,LoadImmi 1
+        Subt SELECTOR
+        SkipCond 400
+        Jump CASE2
+        JnS Scan
+        Jump SWITCH
+
+CASE2,LoadImmi 2
+        Subt SELECTOR
+        SkipCond 400
+        Jump CASE3
+        JnS SHFL
+        Jump SWITCH
+
+CASE3,LoadImmi 3
+        Subt SELECTOR
+        SkipCond 400
+        Jump CASE4
+        JnS SHFR
+        Jump SWITCH
+
+CASE4,LoadImmi 4
+        Subt SELECTOR
+        SkipCond 400
+        Jump SWITCH
+        Halt
+
+
+Scan,HEX 000
+        Input
+        Store sha
+        Input
+        Store shb
+        JumpI Scan
+
+
+SHFL,HEX 000
+    	Load sha
+        Store shfl
+        Load cero
+        Store contador
+
+        Load shb
+        SkipCond 0C00
+        Jump lend
+
+lloop,Load shfl
+        Add shfl
+        Store shfl
+
+        Load contador
+        Add uno
+        Store contador
+        Subt shb
+        SkipCond 400
+        Jump lloop
+
+lend,Load cero
+        Store contador
+        Load shfl
+        Output
+        JumpI SHFL
+
+
+SHFR,HEX 000
+        Load sha
+        Store shfr
+        Load cero
+        Store contador
+
+        Load shb
+        SkipCond 0C00
+        Jump rend
+
+rloop,Load shfr
+        JnS dividir
+        Load size
+        Store shfr
+
+        Load contador
+        Add uno
+        Store contador
+        Subt shb
+        SkipCond 400
+        Jump rloop
+
+rend,Load cero
+        Store contador
+        Load shfr
+        Output
+        JumpI SHFR
+
+
+dividir,HEX 000
+        Store num
+        Load cero
+        Store size
+
+dloop,Load num
+        Subt dos
+        Store num
+
+        SkipCond 0C00
+        Jump dadd
+
+        SkipCond 000
+        Jump dadd
+
+        JumpI dividir
+
+dadd,Load size
+		Add uno
+        Store size
+        Jump dloop
+
+
+SELECTOR, HEX 0
+
+cero,   DEC 0
+uno,    DEC 1
+dos,    DEC 2
+
+contador,    DEC 0
+size,   DEC 0
+num,    DEC 0
+
+sha,    DEC 0
+shb,    DEC 0
+
+shfr,   DEC 0
+shfl,   DEC 0
+
+// inputs 
+//1  
+//5
+//3
+//2   →  40
+//1
+//164
+//2
+//3   →  41
+//1  
+//1
+//5
+//2   →  32
+//4
+//
