@@ -1,0 +1,111 @@
+Switch, Input
+    Store Opcion
+
+case1, LoadImmi 1
+    Subt Opcion
+    SkipCond 400
+    Jump case2
+
+    JnS Pintar
+    Jump Switch
+
+case2, LoadImmi 2
+    Subt Opcion
+    SkipCond 400
+    Jump case3
+
+    JnS Pintar
+    Jump Switch
+
+case3, LoadImmi 3
+    Subt Opcion
+    SkipCond 400
+    Jump Switch
+
+    Halt
+
+
+Pintar, HEX 000
+    Load BaseDisplay
+    Store PTRDisplay
+    Load Cero
+    Store Columna
+    Store Fila
+
+CicloPintar, Load Opcion
+    Subt Uno
+    SkipCond 400
+    Jump PintarVertical
+
+    Load Fila
+    Jump Continuar
+
+PintarVertical, Load Columna
+
+Continuar, Store Numero
+    JnS Modulo2
+    SkipCond 400
+    Jump ColorAzul
+
+    Load Rojo
+    Jump GuardarColor
+
+ColorAzul, Load Azul
+
+GuardarColor, StoreI PTRDisplay
+
+    Load PTRDisplay
+    Add Uno
+    Store PTRDisplay
+
+    Load Columna
+    Add Uno
+    Store Columna
+    Subt Tamano
+    SkipCond 400
+    Jump RevisarFila
+
+    Load Cero
+    Store Columna
+    Load Fila
+    Add Uno
+    Store Fila
+
+RevisarFila, Load Fila
+    Subt Tamano
+    SkipCond 400
+    Jump CicloPintar
+
+    JumpI Pintar
+
+
+Modulo2, HEX 000
+
+Modulo, Load Numero
+    Subt Dos
+    SkipCond 000
+    Jump ContinuarModulo
+
+    Load Numero
+    JumpI Modulo2
+
+ContinuarModulo, Store Numero
+    Jump Modulo
+
+
+Cero,        DEC 0
+Uno,         DEC 1
+Dos,         DEC 2
+Tamano,      DEC 16
+
+Numero,      DEC 0
+Fila,        DEC 0
+Columna,     DEC 0
+
+Azul,        HEX 001F
+Rojo,        HEX 7C00
+
+BaseDisplay, HEX F00
+PTRDisplay,  HEX F00
+
+Opcion,      DEC 0

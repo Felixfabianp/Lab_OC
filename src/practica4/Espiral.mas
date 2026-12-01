@@ -1,0 +1,148 @@
+Inicio, Load Cero
+        Store Total
+        Store FilaMin
+        Store ColumnaMin
+        Load Quince
+        Store FilaMax
+        Store ColumnaMax
+
+CicloP, Load FilaMin
+        Store Fila
+        Load ColumnaMin
+        Store Columna
+
+CicloAbajo, Load Fila
+        Subt FilaMax
+        SkipCond 800
+        Jump SeguirAbajo
+        Jump FinAbajo
+
+SeguirAbajo, JnS Pintar
+        Load Fila
+        Add Uno
+        Store Fila
+        Jump CicloAbajo
+
+FinAbajo, Load ColumnaMin
+        Add Uno
+        Store ColumnaMin
+
+        Load FilaMax
+        Store Fila
+        Load ColumnaMin
+        Store Columna
+
+CicloDerecha, Load Columna
+        Subt ColumnaMax
+        SkipCond 800
+        Jump SeguirDerecha
+        Jump FinDerecha
+
+SeguirDerecha, JnS Pintar
+        Load Columna
+        Add Uno
+        Store Columna
+        Jump CicloDerecha
+
+FinDerecha, Load FilaMax
+        Subt Uno
+        Store FilaMax
+
+        Load FilaMax
+        Store Fila
+        Load ColumnaMax
+        Store Columna
+
+CicloArriba, Load Fila
+        Subt FilaMin
+        SkipCond 000
+        Jump SeguirArriba
+        Jump FinArriba
+
+SeguirArriba, JnS Pintar
+        Load Fila
+        Subt Uno
+        Store Fila
+        Jump CicloArriba
+
+FinArriba, Load ColumnaMax
+        Subt Uno
+        Store ColumnaMax
+
+        Load FilaMin
+        Store Fila
+        Load ColumnaMax
+        Store Columna
+
+CicloIzquierda, Load Columna
+        Subt ColumnaMin
+        SkipCond 000
+        Jump SeguirIzquierda
+        Jump FinIzquierda
+
+SeguirIzquierda, JnS Pintar
+        Load Columna
+        Subt Uno
+        Store Columna
+        Jump CicloIzquierda
+
+FinIzquierda, Load FilaMin
+        Add Uno
+        Store FilaMin
+
+        Jump CicloP
+
+
+Pintar, HEX 000
+        Load PTRDisplay
+        Store Direccion
+        Load Fila
+        Store Temporal
+
+Multiplicar, Load Temporal
+        SkipCond 800
+        Jump AgregarColumna
+
+        Subt Uno
+        Store Temporal
+        Load Direccion
+        Add Dieciseis
+        Store Direccion
+        Jump Multiplicar
+
+AgregarColumna, Load Direccion
+        Add Columna
+        Store Direccion
+
+        Load Blanco
+        StoreI Direccion
+
+        Load Total
+        Add Uno
+        Store Total
+        Subt MaxCeldas
+        SkipCond 000
+        Halt
+        JumpI Pintar
+
+
+Cero,       DEC 0
+Uno,        DEC 1
+Quince,     DEC 15
+Dieciseis,  HEX 010
+
+PTRDisplay, HEX F00
+Blanco,     HEX FFFF
+
+MaxCeldas,  DEC 256
+Total,      DEC 0
+
+FilaMin,    DEC 0
+FilaMax,    DEC 15
+ColumnaMin, DEC 0
+ColumnaMax, DEC 15
+
+Fila,       DEC 0
+Columna,    DEC 0
+Temporal,   DEC 0
+Direccion,  HEX F00

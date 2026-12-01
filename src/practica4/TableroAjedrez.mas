@@ -1,0 +1,113 @@
+JnS PintarTablero
+Halt
+
+PintarTablero, HEX 000
+    Load BaseDisplay
+    Store PTRDisplay
+    Load Cero
+    Store Fila
+
+CicloFila, Load Cero
+    Store Columna
+
+CicloColumna, JnS Ccolor
+    StoreI PTRDisplay
+
+    Load PTRDisplay
+    Add Uno
+    Store PTRDisplay
+
+    Load Columna
+    Add Uno
+    Store Columna
+    Subt Tamano
+    SkipCond 400
+    Jump CicloColumna
+
+    Load Fila
+    Add Uno
+    Store Fila
+    Subt Tamano
+    SkipCond 400
+    Jump CicloFila
+
+    JumpI PintarTablero
+
+
+Ccolor, HEX 000
+    Load Fila
+    Store Numero
+    JnS ObtenerMitad
+    Store I
+
+    Load Columna
+    Store Numero
+    JnS ObtenerMitad
+    Store J
+
+    Add I
+    Store Numero
+    JnS Modulo2
+
+    SkipCond 400
+    Jump PintarBlanco
+
+    Load Negro
+    JumpI Ccolor
+
+PintarBlanco, Load Blanco
+    JumpI Ccolor
+
+
+ObtenerMitad, HEX 000
+    Load Cero
+    Store Resultado
+
+Mitad, Load Numero
+    Subt Dos
+    SkipCond 000
+    Jump ContinuarMitad
+
+    Load Resultado
+    JumpI ObtenerMitad
+
+ContinuarMitad, Store Numero
+    Load Resultado
+    Add Uno
+    Store Resultado
+    Jump Mitad
+
+
+Modulo2, HEX 000
+
+CicloModulo, Load Numero
+    Subt Dos
+    SkipCond 000
+    Jump ContinuarModulo
+
+    Load Numero
+    JumpI Modulo2
+
+ContinuarModulo, Store Numero
+    Jump CicloModulo
+
+
+Cero, DEC 0
+Uno,  DEC 1
+Dos,        DEC 2
+Tamano,     DEC 16
+
+Fila,       DEC 0
+Columna,    DEC 0
+
+I,          DEC 0
+J,          DEC 0
+
+Numero,     DEC 0
+Resultado,  DEC 0
+
+Blanco,     HEX FFFF
+Negro,      HEX 0000
+
+BaseDisplay, HEX F00
+PTRDisplay,  HEX F00
